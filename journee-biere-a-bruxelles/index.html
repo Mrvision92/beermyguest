@@ -88,7 +88,24 @@
     </div>
     <aside class="side" id="reserver" aria-label="Réservez votre place">
       <h2 class="h4">Réservez votre place</h2>
-      <a class="btn btn--accent btn--wide" href="/beermyguest/contact">Demander un devis</a>
+      <p>Choisissez une date et le nombre de participants, puis ajoutez au panier. Pour un groupe privé, contactez-nous.</p>
+      <form class="form" method="post" action="/beermyguest/panier" data-booking data-price-full="9300" data-price-reduced="5000">
+  <input type="hidden" name="do" value="book">
+  <input type="hidden" name="back" value="/journee-biere-a-bruxelles">
+  <label class="field"><span>Date</span>
+    <select name="event_id" required>
+      <option value="9">Samedi 5 décembre 2026 à 11h00</option>
+      <option value="10">Samedi 12 décembre 2026 à 11h00</option>
+      <option value="11">Samedi 19 décembre 2026 à 11h00</option>
+    </select>
+  </label>
+  <div class="form__row">
+    <label class="field"><span>Adultes, 93 €</span><input type="number" name="qty_full" min="0" max="60" value="1" inputmode="numeric" data-qty></label>
+    <label class="field"><span>12 à 17 ans, 50 €</span><input type="number" name="qty_reduced" min="0" max="60" value="0" inputmode="numeric" data-qty></label>
+  </div>
+    <p class="pay-total">Total : <strong data-total>93 €</strong></p>
+  <button class="btn btn--accent" type="submit">Ajouter au panier</button>
+</form>
     </aside>
   </div>
   <div class="wrap mosaic">
