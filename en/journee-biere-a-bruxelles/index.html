@@ -89,7 +89,7 @@
     <aside class="side" id="reserver" aria-label="Book your place">
       <h2 class="h4">Book your place</h2>
       <p>Choose a date and the number of participants, then add to your cart. For a private group, please contact us.</p>
-      <form class="form" method="post" action="/beermyguest/en/panier" data-booking data-price-full="9300" data-price-reduced="5000">
+      <form class="form" method="post" action="/beermyguest/en/panier" data-booking data-price-full="9300" data-price-reduced="0">
   <input type="hidden" name="do" value="book">
   <input type="hidden" name="back" value="/journee-biere-a-bruxelles">
   <label class="field"><span>Date</span>
@@ -101,7 +101,6 @@
   </label>
   <div class="form__row">
     <label class="field"><span>Adults, 93 €</span><input type="number" name="qty_full" min="0" max="60" value="1" inputmode="numeric" data-qty></label>
-    <label class="field"><span>Ages 12 to 17, 50 €</span><input type="number" name="qty_reduced" min="0" max="60" value="0" inputmode="numeric" data-qty></label>
   </div>
     <p class="pay-total">Total: <strong data-total>93 €</strong></p>
   <button class="btn btn--accent" type="submit">Add to cart</button>
