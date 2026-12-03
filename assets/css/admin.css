@@ -206,3 +206,30 @@ code.key { display: inline-block; margin: 6px 0; padding: 6px 10px; background: 
 .en-item { margin: 10px 0; padding: 8px 10px; border: 1px solid var(--line); }
 .en-item legend { padding: 0 4px; font-size: .85rem; color: var(--muted); }
 .texts-en { margin-top: 4px; }
+
+/* Choix des liens */
+.f-link__to { display: grid; gap: 6px; margin-top: 8px; }
+.f-link__to > span { font-size: .9rem; font-weight: 600; }
+.f-link__to small { color: var(--muted); }
+/* Éditeur de texte en français */
+.ql-snow .ql-picker.ql-header .ql-picker-label::before, .ql-snow .ql-picker.ql-header .ql-picker-item::before { content: 'Texte normal'; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before, .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: 'Titre'; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before, .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: 'Sous-titre'; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="4"]::before, .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="4"]::before { content: 'Petit titre'; }
+.ql-snow .ql-picker.ql-header { width: 120px; }
+.ql-snow .ql-tooltip[data-mode=link]::before { content: 'Adresse du lien :'; }
+.ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: 'Enregistrer'; }
+.ql-snow .ql-tooltip a.ql-action::after { content: 'Modifier'; }
+.ql-snow .ql-tooltip a.ql-remove::before { content: 'Retirer'; }
+.ql-snow .ql-tooltip::before { content: 'Lien :'; }
+/* Raccourcis */
+.quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.quick a { display: block; padding: 14px 16px; background: #fff; border: 1px solid var(--line); color: inherit; text-decoration: none; font-weight: 600; }
+.quick a small { display: block; margin-top: 3px; font-weight: 400; color: var(--muted); }
+.quick a:hover { border-color: var(--dark); }
+.notice-box { padding: 12px 14px; margin-bottom: 14px; background: #fff8e6; border: 1px solid #ecd9a6; }
+.actions-cell { white-space: nowrap; text-align: right; }
+/* Boutons dans les tableaux : garder leurs couleurs de bouton */
+.table a.b { color: #fff; text-decoration: none; }
+.table a.b:hover { color: #fff; }
+.table a.b--quiet, .table a.b--quiet:hover { color: var(--dark); }

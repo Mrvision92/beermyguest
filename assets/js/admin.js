@@ -27,6 +27,32 @@
     if (b && !window.confirm(b.dataset.confirm)) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 
+
+  // Liens des boutons : choisir une page dans la liste, et afficher le nom de la page choisie
+  var linkNames = {};
+  try { linkNames = JSON.parse((document.getElementById('site-link-names') || {}).textContent || '{}'); } catch (e) {}
+  function linkName(box) {
+    var input = box.querySelector('[data-link-url]');
+    var out = box.querySelector('[data-link-name]');
+    if (!input || !out) { return; }
+    var v = input.value.trim();
+    out.textContent = !v ? 'Aucun lien : le bouton reste caché.' : (linkNames[v] ? 'Page choisie : ' + linkNames[v] : (/^https?:/.test(v) ? 'Adresse externe : ' + v : 'Adresse : ' + v));
+  }
+  document.addEventListener('change', function (e) {
+    var pick = e.target.closest('[data-link-pick]');
+    if (!pick || !pick.value) { return; }
+    var box = pick.closest('[data-link]');
+    var input = box.querySelector('[data-link-url]');
+    input.value = pick.value;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    pick.value = '';
+    linkName(box);
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.matches('[data-link-url]')) { linkName(e.target.closest('[data-link]')); }
+  });
+  $$('[data-link]').forEach(linkName);
+
   // Avertit avant de quitter un formulaire modifié
   var dirty = false;
   var marks = $$('form[data-dirty]');
